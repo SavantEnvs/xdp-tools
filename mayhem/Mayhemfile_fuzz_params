@@ -1,0 +1,12 @@
+project: savantenvs/xdp-tools
+target: fuzz_params
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_params/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_params
+    dictionary: /mayhem/mayhem/fuzz_params/fuzz_params.dict
+    libfuzzer: true
+    timeout: 5

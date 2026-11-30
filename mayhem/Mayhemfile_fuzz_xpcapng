@@ -1,0 +1,11 @@
+project: savantenvs/xdp-tools
+target: fuzz_xpcapng
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_xpcapng/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_xpcapng
+    libfuzzer: true
+    timeout: 5
